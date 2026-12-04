@@ -20,55 +20,74 @@ async function dbTx(mode, fn) {
     tx.onerror = () => rej(tx.error);
   });
 }
-const dbPut = rec => dbTx('readwrite', s => s.put(rec));
+const dbPut = async rec => { const out = await dbTx('readwrite', s => s.put(rec)); if (rec.id.startsWith('voice:')) recordings.set(rec.id, rec); return out; };
 const dbGet = id => dbTx('readonly', s => s.get(id));
-const dbDel = id => dbTx('readwrite', s => s.delete(id));
+const dbDel = async id => { const out = await dbTx('readwrite', s => s.delete(id)); recordings.delete(id); return out; };
 const dbAll = () => dbTx('readonly', s => s.getAll());
 
 const wordSlug = w => w.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-let curAudio = null, speakId = 0;
-
+const recordings = new Map();
+dbAll().then(rows => rows.forEach(r => { if (r.id.startsWith('voice:') && !recordings.has(r.id)) recordings.set(r.id,r); })).catch(() => {});
+let finishCurrent = null, activeUtterance = null, enVoice = null;
 function stopSpeech() {
-  speakId++;
-  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  if (finishCurrent) finishCurrent();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
-
-let enVoice = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
-  const vs = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang));
-  enVoice = vs.find(x => /en-US/i.test(x.lang) && /(female|zira|aria|jenny|samantha|google us)/i.test(x.name)) || vs.find(x => /en-US/i.test(x.lang)) || vs[0] || null;
+  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  enVoice = vs.find(v => /^en-US/i.test(v.lang) && v.localService) || vs.find(v => /^en-US/i.test(v.lang)) || vs[0] || null;
 }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-
-function ttsSpeak(text) {   // kompyuter (AI) ovozi
-  return new Promise(res => {
-    if (!('speechSynthesis' in window)) return setTimeout(res, 900);
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.25; if (enVoice) u.voice = enVoice;
-    const t = setTimeout(done, 3500); function done() { clearTimeout(t); res(); }
-    u.onend = u.onerror = done; speechSynthesis.speak(u);
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged',pickVoice); }
+function voiceError(message) {
+  let el = document.getElementById('voice-notice');
+  if (!el) { el = document.createElement('div'); el.id = 'voice-notice'; el.setAttribute('role','status');
+    Object.assign(el.style,{position:'fixed',bottom:'16px',left:'12px',right:'12px',zIndex:'9999',padding:'12px',background:'#fff3cd',color:'#594300',borderRadius:'12px',textAlign:'center'});
+    document.body.appendChild(el); }
+  el.textContent = message; clearTimeout(voiceError.timer);
+  voiceError.timer = setTimeout(() => el.remove(),5500);
+}
+function speak(en, rate = .8) {
+  stopSpeech(); const text = String(en || '').trim();
+  return new Promise(resolve => {
+    let finished = false, audio = null, url = null, timer;
+    const done = () => {
+      if (finished) return; finished = true; clearTimeout(timer);
+      if (audio) { audio.onended = audio.onerror = null; audio.pause(); }
+      if (url) URL.revokeObjectURL(url);
+      if (finishCurrent === done) { finishCurrent = null; activeUtterance = null; }
+      resolve();
+    };
+    finishCurrent = done;
+    timer = setTimeout(() => { done(); if ('speechSynthesis' in window) speechSynthesis.cancel(); },15000);
+    const tts = () => {
+      if (finished) return;
+      if (typeof S !== 'undefined' && S.tts === false) { voiceError("Kompyuter ovozi o‘chirilgan. Admin sozlamasidan yoqing."); return done(); }
+      if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) { voiceError("Chrome yoki Edge brauzerida sinang."); return done(); }
+      try {
+        pickVoice(); const u = new SpeechSynthesisUtterance(text); activeUtterance = u;
+        u.lang = enVoice ? enVoice.lang : 'en-US'; if (enVoice) u.voice = enVoice;
+        u.rate = Math.max(.5,Math.min(1.2,Number(rate)||.8)); u.pitch = 1; u.volume = 1;
+        u.onend = done; u.onerror = e => { if (!finished && !['canceled','interrupted'].includes(e.error)) voiceError("Ovoz chiqmadi. 🔊 tugmasini qayta bosing yoki inglizcha tizim ovozini tekshiring."); done(); };
+        speechSynthesis.resume(); speechSynthesis.speak(u);
+      } catch(e) { voiceError("Ovoz chiqarishda xatolik."); done(); }
+    };
+    if (!text) return done();
+    const rec = recordings.get('voice:' + text.toLowerCase());
+    if (!rec || !rec.blob) return tts();
+    let fallbackStarted = false;
+    const fallback = () => {
+      if (finished || fallbackStarted) return; fallbackStarted = true;
+      if (audio) { audio.onended = audio.onerror = null; audio.pause(); }
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      tts();
+    };
+    try { url = URL.createObjectURL(rec.blob); audio = new Audio(url); audio.onended = done; audio.onerror = fallback; audio.play().catch(fallback); }
+    catch(e) { fallback(); }
   });
 }
-
-/* Avval o'qituvchi yozgan ovoz, bo'lmasa kompyuter ovozi */
-function speak(en) {
-  stopSpeech(); const my = speakId;
-  return new Promise(async res => {
-    let fin = false; const t = setTimeout(() => done(), 6000);
-    const done = () => { if (!fin) { fin = true; clearTimeout(t); res(); } };
-    const useTts = () => { if (typeof S !== 'undefined' && S.tts === false) setTimeout(done, 700); else ttsSpeak(en).then(done); };
-    let rec = null; try { rec = await dbGet('voice:' + en.toLowerCase()); } catch (e) {}
-    if (my !== speakId) return done();
-    if (!rec || !rec.blob) return useTts();
-    const a = new Audio(URL.createObjectURL(rec.blob)); curAudio = a;
-    a.onended = done; a.onerror = useTts; a.play().catch(useTts);
-  });
-}
-const say = t => { speak(t); };
-
-/** 'custom' | 'tts' */
+const say = t => speak(t);
 async function voiceStatus(en) {
-  try { if (await dbGet('voice:' + en.toLowerCase())) return 'custom'; } catch (e) {}
-  return 'tts';
+  try { const rec = await dbGet('voice:' + en.toLowerCase()); if (rec && rec.blob) { recordings.set(rec.id,rec); return 'custom'; } } catch(e) {}
+  return ('speechSynthesis' in window && !(typeof S !== 'undefined' && S.tts === false)) ? 'tts' : 'none';
 }
