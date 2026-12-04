@@ -74,7 +74,9 @@ function speak(en, rate = .8) {
     };
     if (!text) return done();
     const rec = recordings.get('voice:' + text.toLowerCase());
-    if (!rec || !rec.blob) return tts();
+    const stored = window.TIL_AUDIO && window.TIL_AUDIO[text.toLowerCase()];
+    if ((!rec || !rec.blob) && !stored) return tts();
+    if ((!rec || !rec.blob) && typeof S !== 'undefined' && S.tts === false) return done();
     let fallbackStarted = false;
     const fallback = () => {
       if (finished || fallbackStarted) return; fallbackStarted = true;
@@ -82,12 +84,13 @@ function speak(en, rate = .8) {
       if (url) { URL.revokeObjectURL(url); url = null; }
       tts();
     };
-    try { url = URL.createObjectURL(rec.blob); audio = new Audio(url); audio.onended = done; audio.onerror = fallback; audio.play().catch(fallback); }
+    try { if (rec && rec.blob) url = URL.createObjectURL(rec.blob); audio = new Audio(url || stored); audio.playbackRate = Math.max(.65,Math.min(1.3,Number(rate)/.8 || 1)); audio.onended = done; audio.onerror = fallback; audio.play().catch(fallback); }
     catch(e) { fallback(); }
   });
 }
 const say = t => speak(t);
 async function voiceStatus(en) {
   try { const rec = await dbGet('voice:' + en.toLowerCase()); if (rec && rec.blob) { recordings.set(rec.id,rec); return 'custom'; } } catch(e) {}
+  if (window.TIL_AUDIO && window.TIL_AUDIO[en.trim().toLowerCase()] && !(typeof S !== 'undefined' && S.tts === false)) return 'tts';
   return ('speechSynthesis' in window && !(typeof S !== 'undefined' && S.tts === false)) ? 'tts' : 'none';
 }
