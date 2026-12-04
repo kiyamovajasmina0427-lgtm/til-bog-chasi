@@ -228,28 +228,3 @@ button.topic{border:0}
 .bookimg{max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .vplayer iframe.pdf{aspect-ratio:3/4;max-height:80vh}
 textarea.inp{font-size:14px;margin-top:8px;font-family:monospace}
-
-/* Rainbow classroom refresh */
-body{background:linear-gradient(150deg,#e5f7ff 0%,#fff4d1 48%,#f4e5ff 100%);background-attachment:fixed}
-.topbar{background:linear-gradient(100deg,#fff 0%,#fff7fb 100%);box-shadow:0 5px 24px #5732b71a;border-bottom:3px solid #fff}
-.topic{position:relative;overflow:hidden;border:3px solid #fff;border-radius:26px;background:linear-gradient(150deg,#fff 12%,color-mix(in srgb,var(--c) 23%,white));box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#fff),0 12px 24px #45316b15;transition:transform .2s}
-.topic:hover,.topic:focus-visible{transform:translateY(-5px) rotate(-1deg)}
-.topic .ic{filter:drop-shadow(0 5px 3px #382b6422)}
-.topic:first-child{border-color:#f6cf64;background:linear-gradient(135deg,#fff9cf,#e8dcff)}
-.card{border:4px solid white;border-radius:34px;box-shadow:0 12px 0 #b9a6e32b,0 18px 45px #53339b1c}
-.btn{transition:transform .15s,filter .15s}
-.btn:hover{filter:brightness(1.06);transform:translateY(-2px)}
-.btn:focus-visible,.topic:focus-visible{outline:4px solid #f59f00;outline-offset:4px}
-.alphabet-letter{display:inline-block;color:#6b46db;font-weight:800;font-size:clamp(64px,17vw,142px);line-height:1.12;text-shadow:0 5px 0 #dbc9ff}
-.alphabet-example{font-size:clamp(24px,5vw,38px);font-weight:800;color:#5b4393;margin:8px}
-.stage{background:radial-gradient(ellipse at 50% 20%,#b46fff,#5337b8 60%,#251b66);border:5px solid #fff;box-shadow:0 10px 0 #d3baff,0 20px 42px #4c2b9b44;border-radius:36px;min-height:300px}
-.stage-in{position:relative;z-index:2}
-.stage .lyric{color:white;text-shadow:0 3px 0 #38216e;overflow-wrap:anywhere}
-.stage .lyric-uz{color:#fff0a9;font-weight:800}
-.concert-lights{text-align:center;color:#e3a300;font-size:26px;letter-spacing:12px;animation:concertGlow 1.8s ease-in-out infinite alternate}
-.concert-meter{max-width:680px;margin:14px auto;text-align:center;font-weight:800;color:#6241ad}
-.chips .chip{border:2px solid #e7dcff;transition:background .2s,transform .2s}
-.chips .chip.on{background:#ffe27d;color:#352064;border-color:#f5b942;transform:scale(1.07);box-shadow:0 0 16px #ffbf5077}
-@keyframes concertGlow{from{opacity:.5;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
-@media(prefers-reduced-motion:reduce){.concert-lights,.stage .pic,.topic,.note{animation:none!important;transition:none!important}}
-@media(max-width:560px){.stage{min-height:260px}.concert-lights{font-size:20px;letter-spacing:7px}.topic{border-radius:20px}}
