@@ -228,3 +228,14 @@ button.topic{border:0}
 .bookimg{max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .vplayer iframe.pdf{aspect-ratio:3/4;max-height:80vh}
 textarea.inp{font-size:14px;margin-top:8px;font-family:monospace}
+
+/* Readable, colorful topic cards */
+.topic{background:var(--c);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 29%,white),color-mix(in srgb,var(--c) 62%,white));color:#30234f;border:3px solid #fff;box-shadow:0 7px 0 var(--c),0 12px 22px #32235322;min-height:170px;justify-content:center;text-align:center}
+.topic b{color:#30234f;font-size:25px;line-height:1.15;text-shadow:none}
+.topic small{color:#493d60;opacity:1;font-weight:700;line-height:1.3}
+.topic .ic{filter:drop-shadow(0 5px 3px #39265333);margin-bottom:8px}
+.topic:first-child{border-color:#f6ca55}
+.topic:hover,.topic:focus-visible{transform:translateY(-5px);box-shadow:0 10px 0 var(--c),0 15px 28px #32235330}
+.topic:focus-visible{outline:3px solid #493d60;outline-offset:3px}
+@media(max-width:560px){.topic{min-height:145px;padding:12px 8px}.topic b{font-size:20px}.topic small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.topic{animation:none;transition:none}.topic:hover{transform:none}}
