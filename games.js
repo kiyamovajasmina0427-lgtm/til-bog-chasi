@@ -1,4 +1,4 @@
-/* O'yinlar: 5 xil o'yin */
+/* O'yinlar: 10 xil o'yin */
 'use strict';
 
 const GAMES = [
@@ -7,6 +7,11 @@ const GAMES = [
   { id: 'memory',  icon: '🧠', name: "Xotira",          desc: "Rasm va so'z juftini top",              bg: 'bg3' },
   { id: 'balloon', icon: '🎈', name: "Sharlarni yor",   desc: "To'g'ri so'zli sharni yor",             bg: 'bg4' },
   { id: 'spell',   icon: '🔤', name: "Harflarni ter",   desc: "Harflardan inglizcha so'z yasa",        bg: 'bg5' },
+  { id:'treasure', icon:'💎', name:"Xazina izlash", desc:"Tarjimani top va sandiqni och!", bg:'bg1' },
+  { id:'train', icon:'🚂', name:"So‘zlar poyezdi", desc:"Juftlarni vagonlarga joyla", bg:'bg2' },
+  { id:'rocket', icon:'🚀', name:"Kosmik sayohat", desc:"To‘g‘ri javob bilan sayyoraga yetib bor", bg:'bg3' },
+  { id:'detective', icon:'🔎', name:"Yo‘qolgan harf", desc:"So‘z ichidagi yashirin harfni top", bg:'bg4' },
+  { id:'garden', icon:'🌻', name:"Sehrli bog‘", desc:"Rasm va so‘zlarni topib gul o‘stir", bg:'bg5' },
 ];
 const gameById = id => GAMES.find(g => g.id === id);
 const allWords = () => TOPICS.flatMap(t => t.words);
@@ -34,7 +39,7 @@ function gameTopics(gid) {
 function runGame(gid, tid) {
   const t = gameTopic(tid); const g = gameById(gid);
   if (!t || !g) return go('#/game');
-  ({ orbit: orbitGame, listen: listenGame, memory: memoryGame, balloon: balloonGame, spell: spellGame }[gid])(t, g);
+  ({ orbit: orbitGame, listen: listenGame, memory: memoryGame, balloon: balloonGame, spell: spellGame, treasure: adventureGame, train: trainGame, rocket: adventureGame, detective: detectiveGame, garden: adventureGame }[gid])(t, g);
 }
 
 function head(g, t, extra = '') {
@@ -195,4 +200,67 @@ function spellGame(t, g) {
     });
   };
   draw();
+}
+
+/* Reinforcement adventures: all selected topic words remain in the question pool. */
+function adventureGame(t,g) {
+  const words=shuffle(t.words.filter(w=>w[0]&&w[1])).slice(0,10);
+  let i=0,score=0;
+  const draw=()=>{
+    if(i>=words.length) return finishScreen(g,t,score,words.length,3,()=>adventureGame(gameTopic(t.id),g));
+    const w=words[i], garden=g.id==='garden', rocket=g.id==='rocket';
+    const opts=shuffle([w,...distract(t,w,3)]), target=opts.indexOf(w);
+    let missed=false, locked=false;
+    const progress=Array.from({length:words.length},(_,k)=> k<i ? (garden?'🌻':rocket?'⭐':'💎') : (garden?'🌱':rocket?'⚪':'🔒')).join(' ');
+    app.innerHTML=head(g,t,scoreLine(score,i,words.length))+
+      '<div class="card"><div class="sub">'+progress+'</div><div class="pic">'+(garden?pic(w):g.icon)+'</div><div class="en">'+escapePic(garden?w[0]:w[1])+'</div><p class="sub">'+(garden?'Inglizchasini tanla!':'O‘zbekchasini top!')+'</p><button class="btn speaker" id="ad-speak">🔊</button><div class="tiles" style="margin:18px 0">'+opts.map((o,k)=>'<button class="btn ghost" data-ad="'+k+'" style="min-height:56px;white-space:normal">'+escapePic(garden?o[1]:o[0])+'</button>').join('')+'</div><p class="feedback" id="ad-feedback" aria-live="polite"></p></div>';
+    $('#ad-speak').onclick=()=>speak(w[1]);
+    const buttons=[...document.querySelectorAll('[data-ad]')];
+    buttons.forEach(b=>b.onclick=()=>{
+      if(locked)return;
+      if(+b.dataset.ad!==target){missed=true;b.disabled=true;$('#ad-feedback').textContent='Yana urinib ko‘r! 💪';return;}
+      locked=true;buttons.forEach(x=>x.disabled=true);b.style.background='#b2f2bb';
+      if(!missed){score++;addStars(1);}
+      $('#ad-feedback').textContent=garden?'🌻 Gul ochildi!':rocket?'🚀 Oldinga!':'💎 Xazina topildi!';
+      speak(w[1]);confetti(20);later(()=>{i++;draw();},1300);
+    });
+  };draw();
+}
+function trainGame(t,g){
+  const pool=shuffle(t.words.filter(w=>w[0]&&w[1]));
+  let round=0,score=0;const total=Math.min(12,pool.length);
+  const draw=()=>{
+    if(round>=total)return finishScreen(g,t,score,total,3,()=>trainGame(gameTopic(t.id),g));
+    const batch=pool.slice(round,Math.min(total,round+4)), order=shuffle(batch.slice());
+    let selected=null, errors=new Set(), matched=new Set(), busy=false;
+    app.innerHTML=head(g,t,scoreLine(score,round,total))+'<div class="card"><div class="pic">🚂</div><p class="sub">Avval inglizcha vagonni, keyin uning tarjimasini bos.</p><div class="tiles">'+batch.map((w,k)=>'<button class="btn blue" data-wagon="'+k+'">'+escapePic(w[1])+'</button>').join('')+'</div><div class="tiles">'+order.map((w,k)=>'<button class="btn ghost" data-station="'+k+'">'+escapePic(w[0])+'</button>').join('')+'</div><p class="feedback" id="train-feedback" aria-live="polite">Vagonni tanla!</p></div>';
+    const wagons=[...document.querySelectorAll('[data-wagon]')], stations=[...document.querySelectorAll('[data-station]')];
+    wagons.forEach((b,k)=>b.onclick=()=>{if(busy||matched.has(k))return;selected=k;wagons.forEach(x=>x.style.outline='');b.style.outline='4px solid #f59f00';speak(batch[k][1]);$('#train-feedback').textContent='Tarjimasini tanla!';});
+    stations.forEach((b,k)=>b.onclick=()=>{
+      if(busy||selected===null||b.disabled)return;
+      if(order[k][0]!==batch[selected][0]){errors.add(selected);$('#train-feedback').textContent='Boshqa tarjimani sinab ko‘r!';return;}
+      if(!errors.has(selected)){score++;addStars(1);}
+      matched.add(selected);wagons[selected].disabled=true;wagons[selected].style.outline='';b.disabled=true;b.style.background='#b2f2bb';selected=null;$('#train-feedback').textContent='🚃 Vagon ulandi!';confetti(12);
+      if(matched.size===batch.length){busy=true;later(()=>{round+=batch.length;draw();},900);}
+    });
+  };draw();
+}
+function detectiveGame(t,g){
+  const words=shuffle(t.words.filter(w=>/[a-z]/i.test(w[1]))).slice(0,10);
+  let i=0,score=0;
+  const draw=()=>{
+    if(i>=words.length)return finishScreen(g,t,score,words.length,3,()=>detectiveGame(gameTopic(t.id),g));
+    const w=words[i], chars=Array.from(w[1]), positions=chars.map((v,k)=>/[a-z]/i.test(v)?k:-1).filter(k=>k>=0);
+    const p=positions[Math.floor(Math.random()*positions.length)], correct=chars[p].toUpperCase();
+    const opts=shuffle([correct,...shuffle(Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').filter(x=>x!==correct)).slice(0,3)]);
+    let missed=false,locked=false;
+    app.innerHTML=head(g,t,scoreLine(score,i,words.length))+'<div class="card"><div class="pic">'+pic(w)+'</div><div class="uz">'+escapePic(w[0])+'</div><div class="en" id="missing-word">'+escapePic(chars.map((v,k)=>k===p?'_':v).join(''))+'</div><p class="sub">Yo‘qolgan harfni top!</p><button class="btn speaker" id="detect-speak">🔊</button><div class="tiles">'+opts.map((v,k)=>'<button class="tile" data-letter="'+k+'">'+v+'</button>').join('')+'</div><p class="feedback" id="detect-feedback" aria-live="polite"></p></div>';
+    $('#detect-speak').onclick=()=>speak(w[1]);
+    const bs=[...document.querySelectorAll('[data-letter]')];bs.forEach(b=>b.onclick=()=>{
+      if(locked)return;
+      if(opts[+b.dataset.letter]!==correct){missed=true;b.disabled=true;$('#detect-feedback').textContent='Yana urinib ko‘r!';return;}
+      locked=true;bs.forEach(x=>x.disabled=true);$('#missing-word').textContent=w[1];$('#detect-feedback').textContent='🔎 Harf topildi!';
+      if(!missed){score++;addStars(1);}speak(w[1]);confetti(20);later(()=>{i++;draw();},1300);
+    });
+  };draw();
 }
