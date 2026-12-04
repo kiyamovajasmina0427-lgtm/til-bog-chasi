@@ -4537,7 +4537,7 @@ function learnView(t) {
     app.innerHTML = `
     <a class="back" href="#/learn">⬅ Mavzular</a>
     <h2>${t.icon} ${t.uz}</h2>
-    <div class="dots">${t.words.map((_, k) => `<i class="${k === i ? 'cur' : seen.has(k) ? 'on' : ''}"></i>`).join('')}</div>
+    <p class="sub">So‘z ${i+1} / ${t.words.length} · ${seen.size} ta ko‘rildi</p><div class="progress"><i style="width:${seen.size/t.words.length*100}%"></i></div><div class="dots">${t.words.map((_, k) => `<i class="${k === i ? 'cur' : seen.has(k) ? 'on' : ''}"></i>`).join('')}</div>
     <div class="card">
       <div class="pic" id="pic">${t.id === "alphabet" ? `<span class="alphabet-letter">${w[1]} ${w[1].toLowerCase()}</span>` : pic(w)}</div>
       <div class="en">${w[1]}</div>${t.id === "alphabet" ? `<div class="alphabet-example">${pic(w)} ${["Apple","Ball","Cat","Dog","Elephant","Fish","Grapes","House","Ice cream","Juice","Kite","Lion","Moon","Nest","Orange","Penguin","Queen","Rainbow","Sun","Tiger","Umbrella","Violin","Whale","Xylophone","Yo-yo","Zebra"][i]}</div>` : ""}
@@ -4548,14 +4548,15 @@ function learnView(t) {
         <button class="btn" id="next">${i === t.words.length - 1 ? 'Tayyor! 🎉' : 'Keyingi ➡'}</button>
       </div>
     </div>`;
-    const talk = () => say(w[1]);
+    const example = ["Apple","Ball","Cat","Dog","Elephant","Fish","Grapes","House","Ice cream","Juice","Kite","Lion","Moon","Nest","Orange","Penguin","Queen","Rainbow","Sun","Tiger","Umbrella","Violin","Whale","Xylophone","Yo-yo","Zebra"][i];
+    const talk = () => say(t.id === "alphabet" && example ? w[1] + ". " + example : w[1]);
     $('#spk').onclick = talk; $('#pic').onclick = talk;
-    $('#prev').onclick = () => { i--; draw(); };
+    $('#prev').onclick = () => { stopSpeech(); i--; draw(); };
     $('#next').onclick = () => {
-      if (i < t.words.length - 1) { i++; draw(); }
+      if (i < t.words.length - 1) { stopSpeech(); i++; draw(); }
       else { const first = !S.learned[t.id]; S.learned[t.id] = true; if (first) S.stars += 5; save(); showStars(true); confetti(40); go('#/song/' + t.id); }
     };
-    setTimeout(talk, 250);
+    const card = $('#pic'); setTimeout(() => { if (card.isConnected) talk(); }, 250);
   };
   draw();
 }
@@ -4606,9 +4607,10 @@ function songView(t) {
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); $('#chip' + k).classList.add('on');
       inner.innerHTML = `<div class="pic">${pic(w)}</div><div class="lyric">${w[1]}, ${w[1]}, ${w[1]}!</div><div class="lyric-uz">${w[0]}</div>`;
       bar.style.width = ((k+1) / total * 100) + '%'; $('#song-count').textContent = (k+1) + ' / ' + t.words.length;
-      await speak(w[1], .75); if (my !== token) return; await sleep(150);
-      await speak(w[1], .75); if (my !== token) return; await sleep(150);
-      await speak(w[1], .75); if (my !== token) return; await sleep(250);
+      await speak(w[1], .75); if (my !== token) return;
+      inner.querySelector('.lyric-uz').textContent = 'Endi sen takrorla! · ' + w[0];
+      await sleep(900); if (my !== token) return;
+      await speak(w[1], .9); if (my !== token) return; await sleep(250);
     }
     // yakuniy xor: hamma so'zlar birga
     inner.innerHTML = `<div class="lyric">Hammasini birga! 🎉</div><div class="pic" style="font-size:min(10vw,60px);animation:none">${t.words.map(w => pic(w)).join(' ')}</div>`;
