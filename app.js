@@ -4,6 +4,145 @@
 /* ================= LUG'AT: [o'zbekcha, inglizcha, rasm] ================= */
 const DEFAULT_TOPICS = [
   {
+    "id": "alphabet",
+    "uz": "Ingliz alifbosi",
+    "en": "English alphabet",
+    "icon": "🔤",
+    "color": "#8b5cf6",
+    "words": [
+      [
+        "ey",
+        "A",
+        "🍎"
+      ],
+      [
+        "bi",
+        "B",
+        "⚽"
+      ],
+      [
+        "si",
+        "C",
+        "🐱"
+      ],
+      [
+        "di",
+        "D",
+        "🐶"
+      ],
+      [
+        "i",
+        "E",
+        "🐘"
+      ],
+      [
+        "ef",
+        "F",
+        "🐟"
+      ],
+      [
+        "ji",
+        "G",
+        "🍇"
+      ],
+      [
+        "eych",
+        "H",
+        "🏠"
+      ],
+      [
+        "ay",
+        "I",
+        "🍦"
+      ],
+      [
+        "jey",
+        "J",
+        "🧃"
+      ],
+      [
+        "key",
+        "K",
+        "🪁"
+      ],
+      [
+        "el",
+        "L",
+        "🦁"
+      ],
+      [
+        "em",
+        "M",
+        "🌙"
+      ],
+      [
+        "en",
+        "N",
+        "🪺"
+      ],
+      [
+        "ou",
+        "O",
+        "🍊"
+      ],
+      [
+        "pi",
+        "P",
+        "🐧"
+      ],
+      [
+        "kyu",
+        "Q",
+        "👑"
+      ],
+      [
+        "ar",
+        "R",
+        "🌈"
+      ],
+      [
+        "es",
+        "S",
+        "☀️"
+      ],
+      [
+        "ti",
+        "T",
+        "🐯"
+      ],
+      [
+        "yu",
+        "U",
+        "☂️"
+      ],
+      [
+        "vi",
+        "V",
+        "🎻"
+      ],
+      [
+        "dablyu",
+        "W",
+        "🐋"
+      ],
+      [
+        "eks",
+        "X",
+        "🎼"
+      ],
+      [
+        "uay",
+        "Y",
+        "🪀"
+      ],
+      [
+        "zi",
+        "Z",
+        "🦓"
+      ]
+    ]
+  },
+  {
     "id": "animals",
     "uz": "Hayvonlar",
     "en": "Animals",
@@ -3302,6 +3441,987 @@ const DEFAULT_TOPICS = [
         "👏"
       ]
     ]
+  },
+  {
+    "id": "wild",
+    "uz": "Yovvoyi hayvonlar",
+    "en": "Wild animals",
+    "icon": "🦒",
+    "color": "#ff9f43",
+    "words": [
+      [
+        "karkidon",
+        "rhinoceros",
+        "🦏"
+      ],
+      [
+        "begemot",
+        "hippopotamus",
+        "🦛"
+      ],
+      [
+        "kenguru",
+        "kangaroo",
+        "🦘"
+      ],
+      [
+        "koala",
+        "koala",
+        "🐨"
+      ],
+      [
+        "panda",
+        "panda",
+        "🐼"
+      ],
+      [
+        "gorilla",
+        "gorilla",
+        "🦍"
+      ],
+      [
+        "orangutan",
+        "orangutan",
+        "🦧"
+      ],
+      [
+        "timsoh",
+        "crocodile",
+        "🐊"
+      ],
+      [
+        "ilon",
+        "snake",
+        "🐍"
+      ],
+      [
+        "kaltakesak",
+        "lizard",
+        "🦎"
+      ],
+      [
+        "toshbaqa",
+        "turtle",
+        "🐢"
+      ],
+      [
+        "qoplon",
+        "leopard",
+        "🐆"
+      ],
+      [
+        "kiyik",
+        "deer",
+        "🦌"
+      ],
+      [
+        "tuya",
+        "camel",
+        "🐪"
+      ],
+      [
+        "lama",
+        "llama",
+        "🦙"
+      ],
+      [
+        "tipratikan",
+        "hedgehog",
+        "🦔"
+      ],
+      [
+        "olmaxon",
+        "squirrel",
+        "🐿️"
+      ],
+      [
+        "yenot",
+        "raccoon",
+        "🦝"
+      ],
+      [
+        "qunduz",
+        "beaver",
+        "🦫"
+      ],
+      [
+        "suvsar",
+        "otter",
+        "🦦"
+      ]
+    ]
+  },
+  {
+    "id": "farm",
+    "uz": "Ferma va qishloq",
+    "en": "Farm",
+    "icon": "🚜",
+    "color": "#38c172",
+    "words": [
+      [
+        "ferma",
+        "farm",
+        "🚜"
+      ],
+      [
+        "molxona",
+        "barn",
+        "🏚️"
+      ],
+      [
+        "dala",
+        "field",
+        "🌾"
+      ],
+      [
+        "pichan",
+        "hay",
+        "🌾"
+      ],
+      [
+        "bug‘doy",
+        "wheat",
+        "🌾"
+      ],
+      [
+        "don",
+        "grain",
+        "🌾"
+      ],
+      [
+        "hosil",
+        "harvest",
+        "🧺"
+      ],
+      [
+        "savat",
+        "basket",
+        "🧺"
+      ],
+      [
+        "chelak",
+        "bucket",
+        "🪣"
+      ],
+      [
+        "panjara",
+        "fence",
+        "🪵"
+      ],
+      [
+        "darvoza",
+        "gate",
+        "🚪"
+      ],
+      [
+        "buzoq",
+        "calf",
+        "🐄"
+      ],
+      [
+        "qo‘zichoq",
+        "lamb",
+        "🐑"
+      ],
+      [
+        "toychoq",
+        "foal",
+        "🐴"
+      ],
+      [
+        "uloq",
+        "kid goat",
+        "🐐"
+      ],
+      [
+        "o‘rdakcha",
+        "duckling",
+        "🦆"
+      ],
+      [
+        "asalarilar uyasi",
+        "beehive",
+        "🐝"
+      ],
+      [
+        "arava",
+        "cart",
+        "🛒"
+      ],
+      [
+        "quduq",
+        "well",
+        "💧"
+      ],
+      [
+        "somon",
+        "straw",
+        "🌾"
+      ]
+    ]
+  },
+  {
+    "id": "routine",
+    "uz": "Kun tartibi",
+    "en": "Daily routine",
+    "icon": "⏰",
+    "color": "#4dabf7",
+    "words": [
+      [
+        "uyg‘onmoq",
+        "wake up",
+        "⏰"
+      ],
+      [
+        "o‘rindan turmoq",
+        "get up",
+        "🛏️"
+      ],
+      [
+        "kiyinmoq",
+        "get dressed",
+        "👕"
+      ],
+      [
+        "nonushta qilmoq",
+        "have breakfast",
+        "🍳"
+      ],
+      [
+        "maktabga bormoq",
+        "go to school",
+        "🏫"
+      ],
+      [
+        "tushlik qilmoq",
+        "have lunch",
+        "🍲"
+      ],
+      [
+        "uyga qaytmoq",
+        "go home",
+        "🏠"
+      ],
+      [
+        "kitob o‘qimoq",
+        "read a book",
+        "📚"
+      ],
+      [
+        "rasm chizmoq",
+        "draw a picture",
+        "🎨"
+      ],
+      [
+        "uy vazifasi",
+        "homework",
+        "📓"
+      ],
+      [
+        "sayr qilmoq",
+        "take a walk",
+        "🚶"
+      ],
+      [
+        "o‘yin o‘ynamoq",
+        "play a game",
+        "🎮"
+      ],
+      [
+        "musiqa tinglamoq",
+        "listen to music",
+        "🎧"
+      ],
+      [
+        "kechki ovqat",
+        "dinner",
+        "🍽️"
+      ],
+      [
+        "cho‘milmoq",
+        "take a bath",
+        "🛁"
+      ],
+      [
+        "tish tozalamoq",
+        "brush your teeth",
+        "🪥"
+      ],
+      [
+        "pijama kiymoq",
+        "put on pajamas",
+        "👕"
+      ],
+      [
+        "uxlashga yotmoq",
+        "go to bed",
+        "🛌"
+      ],
+      [
+        "dam olmoq",
+        "relax",
+        "😌"
+      ],
+      [
+        "xonani yig‘ishtirmoq",
+        "tidy up",
+        "🧹"
+      ]
+    ]
+  },
+  {
+    "id": "seasons",
+    "uz": "Fasllar va tabiat hodisalari",
+    "en": "Seasons",
+    "icon": "🍂",
+    "color": "#e64980",
+    "words": [
+      [
+        "bahor",
+        "spring",
+        "🌷"
+      ],
+      [
+        "yoz",
+        "summer",
+        "☀️"
+      ],
+      [
+        "kuz",
+        "autumn",
+        "🍂"
+      ],
+      [
+        "qish",
+        "winter",
+        "⛄"
+      ],
+      [
+        "qor parchasi",
+        "snowflake",
+        "❄️"
+      ],
+      [
+        "muz",
+        "ice",
+        "🧊"
+      ],
+      [
+        "qor odam",
+        "snowman",
+        "⛄"
+      ],
+      [
+        "muzlagan",
+        "frozen",
+        "🥶"
+      ],
+      [
+        "quyosh nuri",
+        "sunshine",
+        "☀️"
+      ],
+      [
+        "soyabon",
+        "umbrella",
+        "☂️"
+      ],
+      [
+        "ko‘lmak",
+        "puddle",
+        "💧"
+      ],
+      [
+        "yomg‘ir tomchisi",
+        "raindrop",
+        "💧"
+      ],
+      [
+        "gullash",
+        "bloom",
+        "🌸"
+      ],
+      [
+        "kurtak",
+        "sprout",
+        "🌱"
+      ],
+      [
+        "quruq",
+        "dry",
+        "🏜️"
+      ],
+      [
+        "nam",
+        "wet",
+        "💦"
+      ],
+      [
+        "soyali joy",
+        "shade",
+        "🌳"
+      ],
+      [
+        "shabada",
+        "breeze",
+        "🍃"
+      ],
+      [
+        "sovuq qirov",
+        "frost",
+        "❄️"
+      ],
+      [
+        "to‘kilgan barglar",
+        "fallen leaves",
+        "🍂"
+      ]
+    ]
+  },
+  {
+    "id": "opposites",
+    "uz": "Qarama-qarshi so‘zlar",
+    "en": "Opposites",
+    "icon": "↔️",
+    "color": "#ff9f43",
+    "words": [
+      [
+        "baland",
+        "tall",
+        "🦒"
+      ],
+      [
+        "past bo‘yli",
+        "short",
+        "🐁"
+      ],
+      [
+        "tez",
+        "fast",
+        "🐆"
+      ],
+      [
+        "sekin",
+        "slow",
+        "🐢"
+      ],
+      [
+        "og‘ir",
+        "heavy",
+        "🏋️"
+      ],
+      [
+        "yengil",
+        "light",
+        "🪶"
+      ],
+      [
+        "ochiq",
+        "open",
+        "🚪"
+      ],
+      [
+        "yopiq",
+        "closed",
+        "🔒"
+      ],
+      [
+        "yangi",
+        "new",
+        "✨"
+      ],
+      [
+        "eski",
+        "old",
+        "📜"
+      ],
+      [
+        "to‘la",
+        "full",
+        "🥛"
+      ],
+      [
+        "bo‘sh",
+        "empty",
+        "🫙"
+      ],
+      [
+        "qattiq",
+        "hard",
+        "🪨"
+      ],
+      [
+        "yumshoq",
+        "soft",
+        "🧸"
+      ],
+      [
+        "yuqori",
+        "up",
+        "⬆️"
+      ],
+      [
+        "pastga",
+        "down",
+        "⬇️"
+      ],
+      [
+        "yaqin",
+        "near",
+        "📍"
+      ],
+      [
+        "uzoq",
+        "far",
+        "🔭"
+      ],
+      [
+        "yorug‘",
+        "bright",
+        "💡"
+      ],
+      [
+        "qorong‘i",
+        "dark",
+        "🌑"
+      ]
+    ]
+  },
+  {
+    "id": "accessories",
+    "uz": "Aksessuarlar",
+    "en": "Accessories",
+    "icon": "🎒",
+    "color": "#38c172",
+    "words": [
+      [
+        "ryukzak",
+        "backpack",
+        "🎒"
+      ],
+      [
+        "sumkacha",
+        "handbag",
+        "👜"
+      ],
+      [
+        "hamyon",
+        "wallet",
+        "👛"
+      ],
+      [
+        "uzuk",
+        "ring",
+        "💍"
+      ],
+      [
+        "bilaguzuk",
+        "bracelet",
+        "📿"
+      ],
+      [
+        "marjon",
+        "necklace",
+        "📿"
+      ],
+      [
+        "sirg‘a",
+        "earring",
+        "💎"
+      ],
+      [
+        "soat",
+        "watch",
+        "⌚"
+      ],
+      [
+        "soch bog‘ichi",
+        "hair tie",
+        "🎀"
+      ],
+      [
+        "soch qisqichi",
+        "hair clip",
+        "🎀"
+      ],
+      [
+        "bant",
+        "bow",
+        "🎀"
+      ],
+      [
+        "quyosh ko‘zoynagi",
+        "sunglasses",
+        "🕶️"
+      ],
+      [
+        "ro‘mol",
+        "headscarf",
+        "🧣"
+      ],
+      [
+        "nishon",
+        "badge",
+        "🏅"
+      ],
+      [
+        "kalit osma",
+        "keychain",
+        "🔑"
+      ],
+      [
+        "qo‘l sumkasi",
+        "purse",
+        "👛"
+      ],
+      [
+        "yomg‘ir soyaboni",
+        "umbrella",
+        "☂️"
+      ],
+      [
+        "sport sumkasi",
+        "sports bag",
+        "🎒"
+      ],
+      [
+        "soch tasmasi",
+        "headband",
+        "🎀"
+      ],
+      [
+        "quloqchin",
+        "earmuffs",
+        "🎧"
+      ]
+    ]
+  },
+  {
+    "id": "sweets",
+    "uz": "Shirinliklar va ichimliklar",
+    "en": "Sweets and drinks",
+    "icon": "🍭",
+    "color": "#4dabf7",
+    "words": [
+      [
+        "konfet",
+        "candy",
+        "🍬"
+      ],
+      [
+        "lolipop",
+        "lollipop",
+        "🍭"
+      ],
+      [
+        "ponchik",
+        "doughnut",
+        "🍩"
+      ],
+      [
+        "keks",
+        "cupcake",
+        "🧁"
+      ],
+      [
+        "pirog",
+        "pie",
+        "🥧"
+      ],
+      [
+        "vafli",
+        "waffle",
+        "🧇"
+      ],
+      [
+        "quymoq",
+        "pancake",
+        "🥞"
+      ],
+      [
+        "puding",
+        "pudding",
+        "🍮"
+      ],
+      [
+        "murabbo",
+        "jam",
+        "🫙"
+      ],
+      [
+        "shakar",
+        "sugar",
+        "🧂"
+      ],
+      [
+        "shirinlik",
+        "dessert",
+        "🍨"
+      ],
+      [
+        "meva sharbati",
+        "juice",
+        "🧃"
+      ],
+      [
+        "suv",
+        "water",
+        "💧"
+      ],
+      [
+        "choy",
+        "tea",
+        "🍵"
+      ],
+      [
+        "kakao",
+        "cocoa",
+        "☕"
+      ],
+      [
+        "limonad",
+        "lemonade",
+        "🍋"
+      ],
+      [
+        "sutli kokteyl",
+        "milkshake",
+        "🥤"
+      ],
+      [
+        "smuzi",
+        "smoothie",
+        "🥤"
+      ],
+      [
+        "kompot",
+        "fruit drink",
+        "🧃"
+      ],
+      [
+        "marmelad",
+        "fruit jelly",
+        "🍬"
+      ]
+    ]
+  },
+  {
+    "id": "technology",
+    "uz": "Texnologiya",
+    "en": "Technology",
+    "icon": "💻",
+    "color": "#e64980",
+    "words": [
+      [
+        "kompyuter",
+        "computer",
+        "💻"
+      ],
+      [
+        "noutbuk",
+        "laptop",
+        "💻"
+      ],
+      [
+        "telefon",
+        "phone",
+        "📱"
+      ],
+      [
+        "planshet",
+        "tablet",
+        "📱"
+      ],
+      [
+        "klaviatura",
+        "keyboard",
+        "⌨️"
+      ],
+      [
+        "sichqoncha",
+        "mouse",
+        "🖱️"
+      ],
+      [
+        "ekran",
+        "screen",
+        "🖥️"
+      ],
+      [
+        "printer",
+        "printer",
+        "🖨️"
+      ],
+      [
+        "kamera",
+        "camera",
+        "📷"
+      ],
+      [
+        "batareya",
+        "battery",
+        "🔋"
+      ],
+      [
+        "zaryadlagich",
+        "charger",
+        "🔌"
+      ],
+      [
+        "dinamik",
+        "speaker",
+        "🔊"
+      ],
+      [
+        "pult",
+        "remote control",
+        "🎮"
+      ],
+      [
+        "robot",
+        "robot",
+        "🤖"
+      ],
+      [
+        "internet",
+        "internet",
+        "🌐"
+      ],
+      [
+        "xabar",
+        "message",
+        "💬"
+      ],
+      [
+        "video",
+        "video",
+        "📹"
+      ],
+      [
+        "fayl",
+        "file",
+        "📄"
+      ],
+      [
+        "papka",
+        "folder",
+        "📁"
+      ],
+      [
+        "parol",
+        "password",
+        "🔐"
+      ]
+    ]
+  },
+  {
+    "id": "celebrations",
+    "uz": "Bayramlar",
+    "en": "Celebrations",
+    "icon": "🎉",
+    "color": "#ff9f43",
+    "words": [
+      [
+        "bayram",
+        "holiday",
+        "🎉"
+      ],
+      [
+        "tug‘ilgan kun",
+        "birthday",
+        "🎂"
+      ],
+      [
+        "sovg‘a",
+        "gift",
+        "🎁"
+      ],
+      [
+        "sham",
+        "candle",
+        "🕯️"
+      ],
+      [
+        "bayram shari",
+        "party balloon",
+        "🎈"
+      ],
+      [
+        "tabriknoma",
+        "greeting card",
+        "💌"
+      ],
+      [
+        "taklifnoma",
+        "invitation",
+        "✉️"
+      ],
+      [
+        "bezatish",
+        "decoration",
+        "🎊"
+      ],
+      [
+        "mehmon",
+        "guest",
+        "👋"
+      ],
+      [
+        "ziyofat",
+        "party",
+        "🎉"
+      ],
+      [
+        "tort",
+        "cake",
+        "🎂"
+      ],
+      [
+        "musiqa",
+        "music",
+        "🎵"
+      ],
+      [
+        "raqs",
+        "dance",
+        "💃"
+      ],
+      [
+        "konfetti",
+        "confetti",
+        "🎊"
+      ],
+      [
+        "mushakbozlik",
+        "fireworks",
+        "🎆"
+      ],
+      [
+        "yangi yil",
+        "New Year",
+        "🎄"
+      ],
+      [
+        "niyat",
+        "wish",
+        "🌟"
+      ],
+      [
+        "gul dastasi",
+        "bouquet",
+        "💐"
+      ],
+      [
+        "surat",
+        "photo",
+        "📸"
+      ],
+      [
+        "xotira",
+        "memory",
+        "💝"
+      ]
+    ]
   }
 ];
 let TOPICS = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
@@ -3419,8 +4539,8 @@ function learnView(t) {
     <h2>${t.icon} ${t.uz}</h2>
     <div class="dots">${t.words.map((_, k) => `<i class="${k === i ? 'cur' : seen.has(k) ? 'on' : ''}"></i>`).join('')}</div>
     <div class="card">
-      <div class="pic" id="pic">${pic(w)}</div>
-      <div class="en">${w[1]}</div>
+      <div class="pic" id="pic">${t.id === "alphabet" ? `<span class="alphabet-letter">${w[1]} ${w[1].toLowerCase()}</span>` : pic(w)}</div>
+      <div class="en">${w[1]}</div>${t.id === "alphabet" ? `<div class="alphabet-example">${pic(w)} ${["Apple","Ball","Cat","Dog","Elephant","Fish","Grapes","House","Ice cream","Juice","Kite","Lion","Moon","Nest","Orange","Penguin","Queen","Rainbow","Sun","Tiger","Umbrella","Violin","Whale","Xylophone","Yo-yo","Zebra"][i]}</div>` : ""}
       <div class="uz">${w[0]}</div>
       <div class="row">
         <button class="btn ghost" id="prev" ${i === 0 ? 'disabled' : ''}>⬅</button>
@@ -3445,26 +4565,26 @@ function songView(t) {
   app.innerHTML = `
   <a class="back" href="#/learn">⬅ Mavzular</a>
   <h2>🎶 ${t.uz} qo'shig'i</h2>
-  <p class="sub">Barcha so'zlarni birga takrorlaymiz!</p>
+  <p class="sub">🎤 Tingla, ritmga qo‘shil va birga takrorla!</p><div class="concert-lights" aria-hidden="true">✦ ★ ✧ ★ ✦</div>
   <div class="stage" id="stage"><div class="rays"></div>
     <div class="stage-in" id="stage-in"><div class="pic">🎤</div><div class="lyric">Tayyormisan?</div><div class="lyric-uz">▶ tugmasini bos</div></div>
   </div>
-  <div class="progress"><i id="bar"></i></div>
+  <div class="concert-meter"><span id="song-count">0 / ${t.words.length}</span><div class="progress"><i id="bar"></i></div></div>
   <div class="chips">${t.words.map((w, k) => `<span class="chip" id="chip${k}">${pic(w)} ${w[1]}</span>`).join('')}</div>
-  <div class="row"><button class="btn" id="play">▶ Boshlash</button><a class="btn blue" href="#/write/${t.id}">✏️ Yozamiz</a><a class="btn pink" href="#/game">🎮 O'ynaymiz</a></div>`;
+  <div class="row"><button class="btn" id="play">▶ Konsertni boshlash</button><button class="btn ghost" id="song-stop" disabled>⏹ To‘xtatish</button><a class="btn blue" href="#/write/${t.id}">✏️ Yozamiz</a><a class="btn pink" href="#/game">🎮 O'ynaymiz</a></div>`;
 
   const stage = $('#stage'), inner = $('#stage-in'), bar = $('#bar');
   let token = 0, ac = null, melody = null;
-  const notes = [262, 330, 392, 330, 440, 392, 330, 294];
+  const notes = [261.63,329.63,392,523.25,440,349.23,293.66,392];
   const startMusic = () => {
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); let n = 0;
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); let n = 0; ac.resume().catch(() => {});
       melody = setInterval(() => {
         const o = ac.createOscillator(), g = ac.createGain();
         o.type = 'triangle'; o.frequency.value = notes[n++ % notes.length];
-        g.gain.setValueAtTime(.05, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .35);
+        g.gain.setValueAtTime(.035, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .35);
         o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .4);
-      }, 420);
+      }, 360);
     } catch (e) {}
   };
   const stopMusic = () => { clearInterval(melody); };
@@ -3474,8 +4594,9 @@ function songView(t) {
   }, 500);
   cleanup = () => { token++; stopMusic(); clearInterval(notesFx); if (ac) { try { ac.close(); } catch (e) {} } };
 
+  $('#song-stop').onclick = () => { token++; stopMusic(); stopSpeech(); $('#play').disabled=false; $('#play').textContent='▶ Qayta boshlash'; $('#song-stop').disabled=true; inner.innerHTML='<div class="lyric">🎵 Yana boshlaymizmi?</div>'; };
   $('#play').onclick = async () => {
-    const my = ++token; const btn = $('#play'); btn.disabled = true; btn.textContent = '🎵 Qo\'shiq aytilmoqda…';
+    const my = ++token; const btn = $('#play'); btn.disabled = true; $('#song-stop').disabled=false; btn.textContent = '🎵 Qo\'shiq aytilmoqda…';
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
     stopMusic(); startMusic();
     const total = t.words.length + 1;
@@ -3484,7 +4605,7 @@ function songView(t) {
       const w = t.words[k];
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); $('#chip' + k).classList.add('on');
       inner.innerHTML = `<div class="pic">${pic(w)}</div><div class="lyric">${w[1]}, ${w[1]}, ${w[1]}!</div><div class="lyric-uz">${w[0]}</div>`;
-      bar.style.width = (k / total * 100) + '%';
+      bar.style.width = ((k+1) / total * 100) + '%'; $('#song-count').textContent = (k+1) + ' / ' + t.words.length;
       await speak(w[1], .75); if (my !== token) return; await sleep(150);
       await speak(w[1], .75); if (my !== token) return; await sleep(150);
       await speak(w[1], .75); if (my !== token) return; await sleep(250);
@@ -3500,7 +4621,7 @@ function songView(t) {
     stopMusic(); bar.style.width = '100%';
     inner.innerHTML = `<div class="pic">🏆</div><div class="lyric">Barakalla!</div><div class="lyric-uz">Qo'shiq tugadi · +3 ⭐</div>`;
     addStars(3); confetti(50);
-    btn.disabled = false; btn.textContent = '🔁 Yana bir marta';
+    btn.disabled = false; $('#song-stop').disabled=true; btn.textContent = '🔁 Yana bir marta';
   };
 }
 
